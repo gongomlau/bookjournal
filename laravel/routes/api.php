@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ReadingController;
+use App\Http\Controllers\EstadisticasController;
 
 // Rutas para BOOKS
 Route::get('/books', [BookController::class, 'index']);
@@ -20,3 +21,6 @@ Route::delete('/readings/{id}', [ReadingController::class, 'destroy']);
 
 // Ruta personalizada
 Route::get('/books/{id}/readings', [BookController::class, 'readings']);
+
+// Ruta para estadísticas
+Route::get('/estadisticas', [EstadisticasController::class, 'index']);
