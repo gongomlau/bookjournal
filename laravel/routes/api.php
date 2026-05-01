@@ -3,9 +3,20 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ReadingController;
-// Esto crea automáticamente las rutas para index, store, show, update y destroy del recurso "books"
-Route::apiResource('books', BookController::class);
-// Esto crea automáticamente las rutas para index, store, show, update y destroy del recurso "readings"
-Route::apiResource('readings', ReadingController::class); 
-// Ruta para obtener las lecturas asociadas a un libro específico
+
+// Rutas para BOOKS
+Route::get('/books', [BookController::class, 'index']);
+Route::get('/books/{id}', [BookController::class, 'show']);
+Route::post('/books', [BookController::class, 'store']);
+Route::put('/books/{id}', [BookController::class, 'update']);
+Route::delete('/books/{id}', [BookController::class, 'destroy']);
+
+// Rutas para READINGS
+Route::get('/readings', [ReadingController::class, 'index']);
+Route::get('/readings/{id}', [ReadingController::class, 'show']);
+Route::post('/readings', [ReadingController::class, 'store']);
+Route::put('/readings/{id}', [ReadingController::class, 'update']);
+Route::delete('/readings/{id}', [ReadingController::class, 'destroy']);
+
+// Ruta personalizada
 Route::get('/books/{id}/readings', [BookController::class, 'readings']);
