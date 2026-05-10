@@ -4,12 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Http;
 
-<?php
-
-namespace App\Http\Controllers;
-
-use Illuminate\Support\Facades\Http;
-
 class EstadisticasController extends Controller
 {
     public function index()
