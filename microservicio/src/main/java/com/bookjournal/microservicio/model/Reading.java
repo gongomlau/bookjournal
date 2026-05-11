@@ -1,24 +1,34 @@
 package com.bookjournal.microservicio.model;
 
-// Importaciones necesarias para la entidad Reading
-
+// Importaciones JPA
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+
 import java.time.LocalDate;
 
-// Anotaciones para definir la entidad y la tabla en la base de datos
-@Entity
-@Table(name = "reading")
 
+// Esta clase representa la tabla reading de Laravel
+@Entity
+
+// Nombre exacto de la tabla
+@Table(name = "reading")
 public class Reading {
+
     // Clave primaria
     @Id
     private Long id;
 
-    // ID del libro relacionado
-    private Long book_id;
+    // Relación con la tabla book
+    @ManyToOne
+
+    // book_id de reading se conecta con id de book
+    @JoinColumn(name = "book_id")
+    private Book book;
+
 
     // Fecha inicio lectura
     private LocalDate start_date;
@@ -26,7 +36,7 @@ public class Reading {
     // Fecha fin lectura
     private LocalDate end_date;
 
-    // Valoración del libro
+    // Valoración
     private double rating;
 
     // Comentarios
@@ -37,15 +47,14 @@ public class Reading {
     public Reading() {
     }
 
-
     // ===== GETTERS =====
 
     public Long getId() {
         return id;
     }
 
-    public Long getBook_id() {
-        return book_id;
+    public Book getBook() {
+        return book;
     }
 
     public LocalDate getStart_date() {
@@ -63,5 +72,4 @@ public class Reading {
     public String getComments() {
         return comments;
     }
-
 }

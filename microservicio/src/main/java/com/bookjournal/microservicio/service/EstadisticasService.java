@@ -7,6 +7,7 @@ import java.util.HashMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.bookjournal.microservicio.model.Book;
 import com.bookjournal.microservicio.model.Reading;
 import com.bookjournal.microservicio.repository.ReadingRepository;
 
@@ -24,18 +25,25 @@ public class EstadisticasService {
     // Método para calcular estadísticas
     public Map<String, Object> obtenerEstadisticas() {
 
-        // Obtener todas las lecturas
+        // Obtener lecturas reales
         List<Reading> readings = repository.findAll();
 
-            if (readings.isEmpty()) {
+        // Validación
+        if (readings.isEmpty()) {
 
-                throw new RuntimeException("No existen lecturas registradas");
+            throw new RuntimeException("No existen lecturas registradas");
         }
 
-        // Total libros leídos
+        // ==============================
+        // TOTAL LIBROS
+        // ==============================
+
         int totalLibros = readings.size();
 
-        // Calcular media puntuación
+        // ==============================
+        // MEDIA PUNTUACIÓN
+        // ==============================
+
         double sumaPuntuaciones = 0;
 
         for (Reading reading : readings) {
@@ -43,18 +51,65 @@ public class EstadisticasService {
             sumaPuntuaciones += reading.getRating();
         }
 
-        double mediaPuntuacion = 0;
+        double mediaPuntuacion = sumaPuntuaciones / totalLibros;
 
-        if (totalLibros > 0) {
+        // ==============================
+        // GÉNERO MÁS LEÍDO
+        // ==============================
 
-            mediaPuntuacion = sumaPuntuaciones / totalLibros;
+        // Guarda cantidad de veces que aparece cada género
+        Map<String, Integer> contadorGeneros = new HashMap<>();
+
+        for (Reading reading : readings) {
+
+            // Obtener libro relacionado
+            Book book = reading.getBook();
+
+            // Obtener género
+            String genero = book.getGenre();
+
+            // Si el género ya existe, sumar 1
+            if (contadorGeneros.containsKey(genero)) {
+
+                contadorGeneros.put(
+                    genero,
+                    contadorGeneros.get(genero) + 1
+                );
+            } else {
+
+                // Si no existe, empezar en 1
+                contadorGeneros.put(genero, 1);
+            }
         }
 
-        // Crear respuesta JSON
+        // Buscar género más leído
+        String generoMasLeido = "";
+
+        int maximo = 0;
+
+        for (String genero : contadorGeneros.keySet()) {
+
+            int cantidad = contadorGeneros.get(genero);
+
+            if (cantidad > maximo) {
+
+                maximo = cantidad;
+
+                generoMasLeido = genero;
+            }
+        }
+
+        // ==============================
+        // RESPUESTA JSON
+        // ==============================
+
         Map<String, Object> response = new HashMap<>();
 
         response.put("totalLibros", totalLibros);
+
         response.put("mediaPuntuacion", mediaPuntuacion);
+
+        response.put("generoMasLeido", generoMasLeido);
 
         return response;
     }

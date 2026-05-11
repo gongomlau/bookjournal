@@ -1,6 +1,7 @@
 package com.bookjournal.microservicio.controller;
 
 import com.bookjournal.microservicio.service.EstadisticasService;
+//import com.bookjournal.microservicio.model.Estadisticas;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +14,7 @@ public class EstadisticasController {
     // ===== EJERCICIO 1 =====
     // Endpoint básico con datos dummy
 
-    /*
+    /* 
     @GetMapping("/estadisticas")
     public Map<String, Object> obtenerEstadisticas() {
 
@@ -27,7 +28,7 @@ public class EstadisticasController {
 
         return response;
     }
-    */
+    */ 
 
     // ===== EJERCICIO 3 =====
     // Endpoint que obtiene datos reales de la base de datos. Persistencia de datos
