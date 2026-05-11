@@ -2,10 +2,10 @@ package com.bookjournal.microservicio.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.bookjournal.microservicio.model.Estadisticas;
+import com.bookjournal.microservicio.model.Reading;
 
 // JpaRepository permite guardar y consultar datos automáticamente
-public interface EstadisticasRepository
-        extends JpaRepository<Estadisticas, Long> {
+public interface ReadingRepository
+        extends JpaRepository<Reading, Long> {
 
 }

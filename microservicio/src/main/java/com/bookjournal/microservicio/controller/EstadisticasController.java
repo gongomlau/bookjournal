@@ -1,15 +1,13 @@
 package com.bookjournal.microservicio.controller;
 
-import com.bookjournal.microservicio.model.Estadisticas;
 import com.bookjournal.microservicio.service.EstadisticasService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-//import java.util.HashMap;
-//import java.util.Map;
-import java.util.List;
-
+import java.util.HashMap;
+import java.util.Map;
+// Controlador REST
 @RestController
 public class EstadisticasController {
     // ===== EJERCICIO 1 =====
@@ -40,14 +38,20 @@ public class EstadisticasController {
 
     // GET -> obtener estadísticas
     @GetMapping("/estadisticas")
-    public List<Estadisticas> obtenerEstadisticas() {
-        return service.obtenerEstadisticas();
+    public Map<String, Object> obtenerEstadisticas() {
+        try {
+
+            return service.obtenerEstadisticas();
+
+        } catch (Exception e) {
+
+            Map<String, Object> error = new HashMap<>();
+
+            error.put("status", "error");
+            error.put("message", e.getMessage());
+
+            return error;
+        }
     }
 
-    // POST -> guardar estadísticas
-    @PostMapping("/estadisticas")
-    public Estadisticas guardarEstadisticas(
-        @RequestBody Estadisticas estadisticas) {
-            return service.guardarEstadisticas(estadisticas);
-        }
 }
