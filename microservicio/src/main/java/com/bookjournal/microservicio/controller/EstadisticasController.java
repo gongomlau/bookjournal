@@ -2,8 +2,10 @@ package com.bookjournal.microservicio.controller;
 
 import com.bookjournal.microservicio.service.EstadisticasService;
 //import com.bookjournal.microservicio.model.Estadisticas;
+import com.bookjournal.microservicio.model.Reading;
 
 import org.springframework.beans.factory.annotation.Autowired;
+// Con * para evitar importaciones innecesarias (GetMApping, PostMapping, RequestBody, RestController)
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -43,6 +45,40 @@ public class EstadisticasController {
         try {
 
             return service.obtenerEstadisticas();
+
+        } catch (Exception e) {
+
+            Map<String, Object> error = new HashMap<>();
+
+            error.put("status", "error");
+            error.put("message", e.getMessage());
+
+            return error;
+        }
+    }
+
+    // POST -> guardar nueva lectura
+    @PostMapping("/lecturas")
+    public Object guardarLectura(
+            @RequestBody Reading reading) {
+
+        try {
+
+            // Validación simple
+            if (reading.getRating() < 1 ||
+                reading.getRating() > 5) {
+
+                Map<String, Object> error = new HashMap<>();
+
+                error.put("status", "error");
+                error.put("message",
+                        "La puntuación debe estar entre 1 y 5");
+
+                return error;
+            }
+
+            // Guarda en la BD
+            return service.guardarLectura(reading);
 
         } catch (Exception e) {
 

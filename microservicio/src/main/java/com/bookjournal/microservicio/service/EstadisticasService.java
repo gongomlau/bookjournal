@@ -113,4 +113,10 @@ public class EstadisticasService {
 
         return response;
     }
+
+    // Guarda una nueva lectura en la base de datos
+    public Reading guardarLectura(Reading reading) {
+
+        return repository.save(reading);
+    }
 }

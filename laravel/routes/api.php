@@ -24,3 +24,6 @@ Route::get('/books/{id}/readings', [BookController::class, 'readings']);
 
 // Ruta para estadísticas
 Route::get('/estadisticas', [EstadisticasController::class, 'index']);
+
+// Ruta para registrar una nueva lectura desde microservicio (lectura de un libro)
+Route::post('/lecturas', [EstadisticasController::class, 'store']);

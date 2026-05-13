@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Request;
 
 class EstadisticasController extends Controller
 {
+    // ======================================
+    // Obtener estadísticas
+    // ======================================
     public function index()
     {
         try {
@@ -29,6 +33,33 @@ class EstadisticasController extends Controller
                 'error' => 'No se pudo conectar con el microservicio'
             ], 500);
 
+        }
+    }
+
+    // ======================================
+    // Guardar lectura
+    // ======================================
+
+    public function store(Request $request)
+    {
+        try {
+
+            $response = Http::post(
+                'http://localhost:8080/lecturas',
+                $request->all()
+            );
+
+            return response()->json(
+                $response->json()
+            );
+
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'status' => 'error',
+                'message' =>
+                    'No se pudo conectar con el microservicio'
+            ], 500);
         }
     }
 }

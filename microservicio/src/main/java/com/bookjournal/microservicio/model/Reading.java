@@ -2,6 +2,8 @@ package com.bookjournal.microservicio.model;
 
 // Importaciones JPA
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -20,6 +22,7 @@ public class Reading {
 
     // Clave primaria
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     // Relación con la tabla book
