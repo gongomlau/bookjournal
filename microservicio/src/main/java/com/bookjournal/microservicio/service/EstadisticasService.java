@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.bookjournal.microservicio.model.Book;
 import com.bookjournal.microservicio.model.Reading;
+import com.bookjournal.microservicio.model.Estadisticas;
 import com.bookjournal.microservicio.repository.ReadingRepository;
 
 
@@ -23,7 +24,7 @@ public class EstadisticasService {
 
 
     // Método para calcular estadísticas
-    public Map<String, Object> obtenerEstadisticas() {
+    public Estadisticas obtenerEstadisticas() {
 
         // Obtener lecturas reales
         List<Reading> readings = repository.findAll();
@@ -51,7 +52,10 @@ public class EstadisticasService {
             sumaPuntuaciones += reading.getRating();
         }
 
-        double mediaPuntuacion = sumaPuntuaciones / totalLibros;
+        double mediaPuntuacion = Math.round(
+            (sumaPuntuaciones / totalLibros) * 100.0
+        ) / 100.0;
+    
 
         // ==============================
         // GÉNERO MÁS LEÍDO
@@ -103,15 +107,11 @@ public class EstadisticasService {
         // RESPUESTA JSON
         // ==============================
 
-        Map<String, Object> response = new HashMap<>();
-
-        response.put("totalLibros", totalLibros);
-
-        response.put("mediaPuntuacion", mediaPuntuacion);
-
-        response.put("generoMasLeido", generoMasLeido);
-
-        return response;
+        return new Estadisticas(
+            totalLibros,
+            mediaPuntuacion,
+            generoMasLeido
+        );
     }
 
     // Guarda una nueva lectura en la base de datos

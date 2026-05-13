@@ -10,13 +10,19 @@ public class Estadisticas {
     // Media puntuación
     private double mediaPuntuacion;
 
+    // Genero más leido
+
+    private String generoMasLeido;
+
 
     // Constructor
-    public Estadisticas(int totalLibros, double mediaPuntuacion) {
+    public Estadisticas(int totalLibros, double mediaPuntuacion, String generoMasLeido) {
 
         this.totalLibros = totalLibros;
 
         this.mediaPuntuacion = mediaPuntuacion;
+
+        this.generoMasLeido = generoMasLeido; 
     }
 
 
@@ -28,5 +34,9 @@ public class Estadisticas {
 
     public double getMediaPuntuacion() {
         return mediaPuntuacion;
+    }
+
+    public String getGeneroMasLeido() {
+        return generoMasLeido;
     }
 }
